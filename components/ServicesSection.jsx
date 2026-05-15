@@ -53,18 +53,20 @@ function ServiceCard({ service, index }) {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.65, delay: (index % 2) * 0.15, ease: "easeOut" }}
-      className="border border-primary group flex flex-col"
+      className="border border-primary group flex flex-col cursor-pointer"
+      whileHover={{ y: -8 }}
     >
       {/* Image */}
       <div className="w-full h-64 md:h-80 overflow-hidden border-b border-primary relative">
+        <div className="absolute inset-0 bg-primary-container/25 z-10 transition-opacity duration-500 group-hover:opacity-0 pointer-events-none" />
         <Image
           src={service.image}
           alt={service.alt}
           fill
-          className="object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700 ease-in-out"
+          className="object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
         />
         {/* Fig label */}
-        <div className="absolute top-4 right-4 bg-surface px-2 py-1 border border-primary flex items-center gap-1.5">
+        <div className="absolute top-4 right-4 bg-surface px-2 py-1 border border-primary flex items-center gap-1.5 z-20">
           <span className="w-2 h-px bg-primary transform -rotate-45 inline-block" />
           <span className="font-mono text-[10px] uppercase text-primary font-bold tracking-wider">
             {service.fig}

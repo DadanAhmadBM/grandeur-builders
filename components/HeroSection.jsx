@@ -40,10 +40,10 @@ export default function HeroSection() {
         style={{ y: bgY }}
       >
         <Image
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarP2B3M2_tGx2V4oEzRYtoJIxWJrFdf8JsITAksFZ5xVpQK6BxJrJCju7QqQtqvs8rK0CXUMCEDIWXJ0wm2TgFNYDhmM7g8JJ71IJ3qKYj4hf6MpJ0UQ1lKxee8XPHWO2rmb3PWGoiPw58uL8Z2sSZYgCr3f3lLNOloN4tltJrWgvrQ6B58aafmCT6LqdLC1gCFYczRBkWaqep5_t4_mItNCeaSll6_hg3o6FHmVwogCUblVb7MzrBH1zNqEuRmH7OENqxKElbMCJ"
+          src="/images/hero-bg.png"
           alt="Construction site background"
           fill
-          className="object-cover opacity-35 grayscale"
+          className="object-cover opacity-25 grayscale"
           priority
         />
       </motion.div>
@@ -63,40 +63,17 @@ export default function HeroSection() {
         animate="visible"
         style={{ y: textY, opacity }}
       >
-        {/* Eyebrow label */}
-        <motion.div variants={itemVariants} className="flex items-center gap-3 mb-5">
-          <span className="w-8 h-px bg-primary-navy/60 inline-block" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-primary-navy uppercase font-bold">
-            We build what you
-          </span>
-          <span className="w-8 h-px bg-primary-navy/60 inline-block" />
-        </motion.div>
-
         {/* Display heading */}
-        <motion.div variants={itemVariants} className="relative">
-          <h1 className="font-anton text-[90px] md:text-[220px] lg:text-[280px] leading-[0.85] text-accent-gold uppercase tracking-tighter drop-shadow-2xl">
-            DREAM
+        <motion.div variants={itemVariants} className="relative flex justify-center w-full mb-6">
+          <h1 className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-primary uppercase drop-shadow-xl z-10">
+            We build<br />what you dream
           </h1>
-          {/* Structural accent overlay text */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="font-anton text-[90px] md:text-[220px] lg:text-[280px] leading-[0.85] uppercase tracking-tighter text-primary-navy opacity-[0.06] select-none">
-              DREAM
+          {/* Accent shadow text behind */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+            <span className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-primary-navy opacity-[0.04] uppercase select-none translate-y-2">
+              We build<br />what you dream
             </span>
           </div>
-          {/* Floating crane image */}
-          <motion.div
-            className="absolute -top-10 -right-8 md:-top-20 md:-right-20 w-36 md:w-72 pointer-events-none opacity-70 mix-blend-multiply"
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Image
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz5UAndVXgQrHnenGlqL5vgNNtb5mtM8jBGSyVd5PhewN8Hi8W_IsKdcBIqK2U6hr4kiofIBfefeRPgRsnZEPUpxmi7kyQMsx6iGpM_PtF8zuozb-D3O31ZcxLawW7LMboUG6ln_bCMLTEEqHaoyVnPJwS8E3wQVYnMuHBNigdRhZOf9UjOob2o4yLX2K5vx3g7_oP-r0qiGiCC4pnqQg1YjVWWcZaXfr-tPi5uWjUX1U6K2ubddpxnvFVz8QeqTBsfoaE6me77d_c"
-              alt="Structural detail"
-              width={400}
-              height={400}
-              className="grayscale rotate-12 w-full h-auto"
-            />
-          </motion.div>
         </motion.div>
 
         {/* Description + CTA */}
