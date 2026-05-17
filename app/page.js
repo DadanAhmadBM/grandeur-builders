@@ -11,8 +11,8 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <AboutSection />
-      <ServicesSection />
       <WhyChooseUs />
+      <ServicesSection />
       <Footer />
     </main>
   );

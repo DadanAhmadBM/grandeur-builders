@@ -32,7 +32,7 @@ export default function HeroSection() {
     <section
       id="home"
       ref={ref}
-      className="relative min-h-screen flex flex-col items-center justify-center pt-24 overflow-hidden bg-[#e2e4e8]"
+      className="relative min-h-screen flex flex-col items-center justify-center pt-24 overflow-hidden bg-primary-navy"
     >
       {/* Parallax Background */}
       <motion.div
@@ -43,16 +43,18 @@ export default function HeroSection() {
           src="/images/hero-bg.png"
           alt="Construction site background"
           fill
-          className="object-cover opacity-25 grayscale"
+          className="object-cover"
           priority
         />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60" />
       </motion.div>
 
       {/* Architectural Grid Overlay */}
-      <div className="absolute inset-0 z-[1] architectural-grid opacity-50" />
+      <div className="absolute inset-0 z-[1] architectural-grid opacity-30" />
 
       {/* Corner accent lines */}
-      <div className="absolute top-28 left-5 md:left-16 z-[2] w-16 h-16 border-t-2 border-l-2 border-primary-navy/30" />
+      <div className="absolute top-28 left-5 md:left-16 z-[2] w-16 h-16 border-t-2 border-l-2 border-white/30" />
       <div className="absolute bottom-10 right-5 md:right-16 z-[2] w-16 h-16 border-b-2 border-r-2 border-accent-gold/40" />
 
       {/* Content */}
@@ -65,12 +67,12 @@ export default function HeroSection() {
       >
         {/* Display heading */}
         <motion.div variants={itemVariants} className="relative flex justify-center w-full mb-6">
-          <h1 className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-primary uppercase drop-shadow-xl z-10">
+          <h1 className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-white uppercase drop-shadow-2xl z-10">
             We build<br />what you dream
           </h1>
           {/* Accent shadow text behind */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <span className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-primary-navy opacity-[0.04] uppercase select-none translate-y-2">
+            <span className="font-anton text-[64px] sm:text-[80px] md:text-[110px] lg:text-[140px] leading-[1.1] tracking-tighter text-center text-white opacity-10 uppercase select-none translate-y-2">
               We build<br />what you dream
             </span>
           </div>
@@ -81,7 +83,7 @@ export default function HeroSection() {
           variants={itemVariants}
           className="mt-8 flex flex-col items-center gap-6"
         >
-          <p className="font-inter text-[16px] md:text-[18px] leading-7 text-primary-navy max-w-lg text-center bg-white/40 backdrop-blur-md px-6 py-4 rounded-lg border border-white/60 shadow-sm">
+          <p className="font-inter text-[16px] md:text-[18px] leading-7 text-white max-w-lg text-center drop-shadow-md">
             From concept to realization, we deliver professional, timely, and high-quality construction services for both residential and commercial sectors.
           </p>
 
@@ -94,7 +96,7 @@ export default function HeroSection() {
               BOOK AN APPOINTMENT
             </motion.button>
             <motion.button
-              className="border-2 border-primary-navy text-primary-navy px-8 py-4 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-primary-navy hover:text-white transition-colors"
+              className="border-2 border-white text-white px-8 py-4 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-white hover:text-primary-navy transition-colors"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -110,10 +112,10 @@ export default function HeroSection() {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="font-mono text-[10px] tracking-[0.2em] text-primary-navy/50 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">
             Scroll
           </span>
-          <div className="w-px h-10 bg-gradient-to-b from-primary-navy/40 to-transparent" />
+          <div className="w-px h-10 bg-gradient-to-b from-white/60 to-transparent" />
         </motion.div>
       </motion.div>
     </section>

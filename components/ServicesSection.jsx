@@ -4,176 +4,185 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 
-const services = [
+const values = [
   {
-    fig: "Fig 01",
-    title: "Building & Residential",
-    description:
-      "From towering commercial high-rises to sprawling luxury residential complexes, our foundational building services provide unyielding structural integrity. We manage heavy-scale material logistics and massive concrete pours with pinpoint accuracy.",
+    number: "01",
+    title: "Budget\nTransparency",
+    description: "No hidden fees, no surprises. Detailed cost breakdowns at every phase.",
+    icon: "request_quote",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB-KTqeGLcREIkoiXAIDsXv_TAJI5scZUFF9g-hfUkoy6fNtHP8wChpyQyoHTLOjzX2GQyl8rhPLCUfZs6GUqzlUdoGAHCJhKmFqO3sSVsSCg2jPcPzqS4rJxO1YwxAiA24jl_K0UCRmShwQkWpENThcYDNO8hSaKPM4IO-j6INyqJBaA1GYJm-uoI2dwGCPXKEKhKQHTYjK-PX2_XxeFgE_uPZTfp43AcOByOxhujNuhOy2JN19rUamQduVqfTFbtwJU9oq02AhVYe",
-    alt: "Building Construction",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuC-AKXe_u8zoSXMpD0FPBx_nJU1O18QllfvhLUTP1iTS0E2k4D85ynWJ3qxZKjnLe3GelRJUi9PsjbXnMCd32tMt9-vgU_kW1Z1Y5x-LixCETVO51PeedPQ8Mu9Ygfp8Cm7BPdSkIM07NPH1mP0tqILxtkIhkg6MCrGaTjmEORl29-TQUfIGnR38XU7cGBxvdhk6Emqar8IaQOzRIDl18h1ubmvYfQZgzTSNPC9SwpxbnOEfdMO2wlptXkUDPfFMT9LS4eWEqNUJBzr",
+    offset: false,
   },
   {
-    fig: "Fig 02",
-    title: "Renovation & Restoration",
-    description:
-      "Breathing new life into historic frameworks. We employ meticulous preservation techniques combined with modern structural reinforcement. Our restoration process respects the original architectural intent while upgrading facilities to contemporary executive standards.",
+    number: "02",
+    title: "Certified\nExperts",
+    description: "Elite engineers and project managers rigorously vetted for heavy-scale ops.",
+    icon: "engineering",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDpKvTkwRiEk1fvFMyNLm-Ly0pF2luRL_dC0-pmAOZJEZ9CyYRquDJUdWnxh9siziMGNRXneGE3bJvO3fvwiRWO4m3Bcma7qjaHIx4abbp93D48zUt420MQ0wT1z7hAV3omZierOAaSqjs6T2vKzVb2stmZpytHYGT01fjXmF8JFZtSn3tTcNWTPoEy5G8PmIilyQESPO6cpdL0xhje_kcOBJONPTbDwj68nPElpxajlC5rHS6gx0w_j7EWoRSW9Nm2ninMKw0Awl4O",
-    alt: "Building Renovation",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAiAFpnv25ufADQ_JbssfiT06KN9IT2HzBqK5UfOSke-CWPsTO77VNpPdYPSaRvULfCn8iswG2cGNM2Y4mpp76BOAfs0wvrZ3L5flko8nPewD7M2LHQwc8ETQakmeH5gaBgfUuzaAK0SXL5F9ULREfeMVjEb2K45UCELyqwxI4PR_Wnt4WXbt3U9JXgZ2vg7M85vhMs0BS7xpbSBaBaJT09MZvr1KqkboDtFOopERC0Tn1ZkxiKteuXa4sJlJf0pl4_Yy_Nw7SSVqch",
+    offset: true,
   },
   {
-    fig: "Fig 03",
-    title: "Architectural & Interior Design",
-    description:
-      "Translating corporate vision into physical reality. Our design division utilizes rigid grid systems and bold material choices—concrete, steel, and glass—to craft environments that command authority and facilitate peak operational performance.",
+    number: "03",
+    title: "Ironclad\nPunctuality",
+    description: "Aggressive timelines met through relentless logistical precision.",
+    icon: "schedule",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCo2NnDJzw4lFiQ7OA3cCU7uZBxlz-9r7YW2JrAbx6V2vXZDShrnMFSVGmCfslJhU9d93l42Sj05O5PyWqccXndAJPJueEVADMUjm0W_6kItSZcSAhSjtQC_VYimeIWuBjWN8eoKSRSiDSZIWicxtZSOWddGYSwszxIjLXiHW9T81LV-lD2Bh829g83EosK7fRnA2g9UogPMHQLe1R40t6r25jQ4NaLJZAqYnldHp7PrX24Fliw_8kusfuw3DH6YNtdpth9yHHJMYYo",
-    alt: "Architectural Design",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDfn9iJ44V0mIdzZ7np-85zABd3gxou0SuSHSY7rZisPlBe4H4BZ_MQJiRqh5Fk2aBBBQSV2rsFZa6MZZn5DWxg7ZnLG5c2-Nt20BGa6K-HQtpTnGDn6Nvf2R6pE345MSNsF-wcfJ884B37LJWLwrURTLJrWqt34OGGu_HX3Vl1K3E6axc1-5iY4pRqajNS3rzwqXBITEEojzZrIR9JJX7FdLXDU0cvNPPfydkvhjHfUaYrvVgybYyv26M_wBp_5ehAoeku6rF9ONQA",
+    offset: false,
   },
   {
-    fig: "Fig 04",
-    title: "Project Management & Consultation",
-    description:
-      "Immovable oversight from blueprint to boardroom. We deploy rigorous scheduling algorithms and aggressive budget control systems. Our project managers act as the central nervous system of the site, ensuring flawless execution across all trades.",
+    number: "04",
+    title: "Quality\nMaterials",
+    description: "Sourcing only premium-grade, commercial structural components.",
+    icon: "layers",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDpEYvxWu8dUrOsJpcdNELs9BVvuuIsVhiIFc_Hg2ZSa4dRvd74fbMc2Kobs7ZlGnxZ2YbjEjcyMXhWSUhFo0zkwrcTlJ-k9f-G-TGYAn3GKgzBJyYloOONgPc9Cf5TvA163TBaUyz2u1WH8X0-mOfoWvfvt3cqXvz-64WXHknE-CYVrdPrurgHO-LopWPesyka4_KCTnckEzTf1ajYVhZu4rBQbvEtQIY1FLJEMiTUP0NtJ9WNZpiw2VonfrE-m_vFjxjXODoc8_wt",
-    alt: "Project Management",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDEH_n7RALte2is3QKvGv3YjOfUX4u0VcFU0Hl1qn3wkrG8aUuFVCpo3aktqEzcuup5dM1zCw1LIANH_Niyl9Hvdi4YUh_9zgBZe5GZqIUINxvxgITihB6Ox5b8W5qpZIaD_oPMAP4dYB5BgYsdosP6iuZ_JPS-2oc2MQQCOolrLuANReudm6EsP9-zbJT-Fw2RtLfTdgnzREssrV3gC4lV15sbhw_wd1uP4te1LY2VSLGfi8g26KdmoGVmwaQRzBv_imTqEO3ukg7x",
+    offset: true,
   },
 ];
 
-function ServiceCard({ service, index }) {
+function ValueCard({ value, index }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <motion.article
+    <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay: (index % 2) * 0.15, ease: "easeOut" }}
-      className="border border-primary group flex flex-col cursor-pointer"
+      transition={{ duration: 0.65, delay: index * 0.12, ease: "easeOut" }}
+      className="group bg-surface border border-primary flex flex-col h-[500px] cursor-pointer"
       whileHover={{ y: -8 }}
     >
       {/* Image */}
-      <div className="w-full h-64 md:h-80 overflow-hidden border-b border-primary relative">
-        <div className="absolute inset-0 bg-primary-container/25 z-10 transition-opacity duration-500 group-hover:opacity-0 pointer-events-none" />
-        <Image
-          src={service.image}
-          alt={service.alt}
-          fill
-          className="object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+      <div className="h-1/2 w-full overflow-hidden border-b border-primary relative">
+        <motion.div
+          className="absolute inset-0 bg-primary-container/25 z-10 transition-colors duration-500"
+          whileHover={{ opacity: 0 }}
         />
-        {/* Fig label */}
-        <div className="absolute top-4 right-4 bg-surface px-2 py-1 border border-primary flex items-center gap-1.5 z-20">
-          <span className="w-2 h-px bg-primary transform -rotate-45 inline-block" />
-          <span className="font-mono text-[10px] uppercase text-primary font-bold tracking-wider">
-            {service.fig}
-          </span>
-        </div>
+        <Image
+          src={value.image}
+          alt={value.title}
+          fill
+          className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+        />
       </div>
 
       {/* Content */}
-      <div className="p-8 flex flex-col flex-grow bg-surface">
-        <h3 className="font-anton text-[36px] md:text-[40px] leading-tight text-primary uppercase mb-4">
-          {service.title}
-        </h3>
-        <p className="font-inter text-[16px] leading-6 text-on-surface-variant mb-8 flex-grow">
-          {service.description}
-        </p>
-        <motion.a
-          href="#"
-          className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] font-bold uppercase text-primary group-hover:text-secondary transition-colors w-fit"
-          whileHover={{ x: 4 }}
-        >
-          Explore Capabilities
-          <span className="material-symbols-outlined text-[16px]">
-            arrow_forward
+      <div className="h-1/2 p-6 flex flex-col justify-between relative">
+        <div>
+          <span className="font-mono text-[11px] tracking-[0.1em] font-bold text-secondary block mb-3">
+            {value.number} // VALUE
           </span>
-        </motion.a>
+          <h3 className="font-anton text-[30px] leading-tight text-primary uppercase whitespace-pre-line">
+            {value.title}
+          </h3>
+        </div>
+        <div className="flex items-center justify-between border-t border-outline-variant pt-4 mt-3">
+          <span className="font-inter text-[14px] text-on-surface-variant leading-5 line-clamp-2 flex-1 pr-4">
+            {value.description}
+          </span>
+          <motion.span
+            className="material-symbols-outlined text-secondary flex-shrink-0"
+            whileHover={{ rotate: 15, scale: 1.2 }}
+          >
+            {value.icon}
+          </motion.span>
+        </div>
       </div>
-    </motion.article>
+    </motion.div>
   );
 }
 
 export default function ServicesSection() {
-  const heroRef = useRef(null);
-  const isInView = useInView(heroRef, { once: true, margin: "-80px" });
+  const headerRef = useRef(null);
+  const isInView = useInView(headerRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="why-us" className="w-full">
-      {/* Hero */}
-      <div className="w-full px-5 md:px-16 py-24 md:py-32 max-w-[1440px] mx-auto border-x border-outline-variant/20">
-        <motion.div ref={heroRef} className="max-w-3xl">
-          <motion.span
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="font-mono text-[11px] tracking-[0.22em] font-bold uppercase text-secondary block mb-5 flex items-center gap-3"
-          >
-            <span className="w-8 h-px bg-secondary inline-block" />
-            Capabilities
-          </motion.span>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-anton text-[64px] md:text-[100px] lg:text-[120px] leading-[0.9] text-primary uppercase mb-8"
-          >
-            Structural Integrity.
-            <br />
-            Meticulous Execution.
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-inter text-[18px] leading-7 text-on-surface-variant max-w-2xl"
-          >
-            Our comprehensive suite of services is engineered for the heavy-scale
-            construction and architectural sectors. We balance raw industrial power
-            with executive precision.
-          </motion.p>
-        </motion.div>
-      </div>
-
-      {/* Services Grid */}
-      <div className="w-full px-5 md:px-16 pb-32 max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service, i) => (
-            <ServiceCard key={service.fig} service={service} index={i} />
+    <section id="services" className="w-full">
+      {/* Intro */}
+      <div className="w-full bg-background px-5 md:px-16 pt-24 pb-16 relative overflow-hidden">
+        {/* Grid lines background */}
+        <div className="absolute inset-0 pointer-events-none flex">
+          {[...Array(12)].map((_, i) => (
+            <div
+              key={i}
+              className="flex-1 border-r border-primary/5 hidden md:block last:border-r-0"
+            />
           ))}
         </div>
+
+        <div
+          className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6"
+          ref={headerRef}
+        >
+          <div className="col-span-1 md:col-span-8">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="flex items-center gap-4 mb-7"
+            >
+              <div className="w-10 h-px bg-secondary" />
+              <span className="font-mono text-[11px] tracking-[0.22em] font-bold text-secondary uppercase">
+                Core Values
+              </span>
+            </motion.div>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="font-anton text-[72px] md:text-[110px] lg:text-[120px] leading-[0.9] text-primary uppercase mb-8"
+            >
+              The Foundation
+              <br />
+              Of Our Success
+            </motion.h2>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="col-span-1 md:col-span-4 flex items-end pb-4 border-b md:border-b-0 border-primary md:border-l border-outline-variant pl-0 md:pl-6"
+          >
+            <p className="font-inter text-[18px] leading-7 text-on-surface-variant max-w-sm">
+              We build more than structures; we build trust. Our unwavering
+              commitment to precision, transparency, and quality ensures every
+              project stands the test of time.
+            </p>
+          </motion.div>
+        </div>
       </div>
 
-      {/* CTA Banner */}
-      <div className="w-full border-t border-b border-primary bg-primary text-white py-12 overflow-hidden relative">
-        <div className="absolute inset-0 blueprint-grid opacity-100" />
-        <div className="max-w-[1440px] mx-auto px-5 md:px-16 relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="font-anton text-[40px] md:text-[48px] uppercase leading-tight"
-          >
-            Ready to Break Ground?
-          </motion.div>
-          <motion.button
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="bg-accent-gold text-primary-navy font-mono text-[11px] tracking-[0.14em] font-bold uppercase px-8 py-4 hover:bg-white transition-colors"
-            whileHover={{ scale: 1.04, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Request a Quote
-          </motion.button>
+      {/* Values Grid */}
+      <div className="w-full bg-primary-container py-24 px-5 md:px-16 border-t border-primary relative">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((value, i) => (
+              <ValueCard key={value.number} value={value} index={i} />
+            ))}
+          </div>
         </div>
+
+        {/* Bottom accent */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+          className="max-w-[1440px] mx-auto mt-20 flex items-center justify-between border-t border-primary-fixed/30 pt-4"
+        >
+          <span className="font-mono text-[11px] tracking-[0.1em] font-bold text-inverse-primary">
+            TCC // STRUCTURAL INTEGRITY
+          </span>
+          <span className="font-mono text-[11px] tracking-[0.1em] font-bold text-inverse-primary hidden md:block">
+            ISO 9001 CERTIFIED
+          </span>
+        </motion.div>
       </div>
     </section>
   );

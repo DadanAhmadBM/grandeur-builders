@@ -31,8 +31,8 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`flex justify-between items-center px-5 md:px-16 py-5 w-full z-50 fixed top-0 transition-all duration-300 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-outline-variant/40"
-            : "bg-white/70 backdrop-blur-sm border-b border-outline-variant/20"
+            ? "bg-black/80 backdrop-blur-md shadow-sm border-b border-white/10"
+            : "bg-transparent"
         }`}
       >
         {/* Logo */}
@@ -40,10 +40,10 @@ export default function Navbar() {
           className="flex items-center gap-3"
           whileHover={{ scale: 1.02 }}
         >
-          <span className="material-symbols-outlined text-[32px] text-primary-navy font-light">
+          <span className="material-symbols-outlined text-[32px] text-white font-light">
             account_balance
           </span>
-          <span className="font-playfair text-[26px] tracking-wide text-primary-navy leading-none font-semibold">
+          <span className="font-playfair text-[26px] tracking-wide text-white leading-none font-semibold">
             Grandeur Builders
           </span>
         </motion.div>
@@ -57,8 +57,8 @@ export default function Navbar() {
               onClick={() => setActiveLink(link.label)}
               className={`font-mono text-[11px] tracking-[0.12em] font-bold uppercase transition-colors duration-200 pb-1 ${
                 activeLink === link.label
-                  ? "text-primary-navy border-b-2 border-accent-gold"
-                  : "text-on-surface-variant hover:text-accent-gold"
+                  ? "text-white border-b-2 border-accent-gold"
+                  : "text-white/70 hover:text-accent-gold"
               }`}
               whileHover={{ y: -1 }}
             >
@@ -69,7 +69,7 @@ export default function Navbar() {
 
         {/* CTA Button */}
         <motion.button
-          className="hidden md:block bg-primary-navy text-white px-7 py-3 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-accent-gold hover:text-primary-navy transition-colors shadow-lg shadow-primary-navy/20"
+          className="hidden md:block border-2 border-white text-white px-7 py-3 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-white hover:text-primary-navy transition-colors shadow-lg shadow-black/20"
           whileHover={{ scale: 1.04, y: -2 }}
           whileTap={{ scale: 0.97 }}
         >
@@ -78,7 +78,7 @@ export default function Navbar() {
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden text-primary-navy"
+          className="md:hidden text-white"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -96,7 +96,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-[73px] left-0 right-0 z-40 bg-white border-b border-outline-variant shadow-xl md:hidden"
+            className="fixed top-[73px] left-0 right-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10 shadow-xl md:hidden"
           >
             <div className="flex flex-col px-5 py-6 gap-5">
               {navLinks.map((link, i) => (
@@ -110,16 +110,16 @@ export default function Navbar() {
                     setActiveLink(link.label);
                     setMenuOpen(false);
                   }}
-                  className={`font-mono text-[12px] tracking-[0.14em] font-bold uppercase py-2 border-b border-outline-variant/40 ${
+                  className={`font-mono text-[12px] tracking-[0.14em] font-bold uppercase py-2 border-b border-white/10 ${
                     activeLink === link.label
-                      ? "text-primary-navy"
-                      : "text-on-surface-variant"
+                      ? "text-white"
+                      : "text-white/60 hover:text-white"
                   }`}
                 >
                   {link.label}
                 </motion.a>
               ))}
-              <button className="mt-2 bg-primary-navy text-white py-4 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-accent-gold hover:text-primary-navy transition-colors">
+              <button className="mt-2 border-2 border-white text-white py-4 font-mono text-[11px] tracking-[0.14em] font-bold uppercase hover:bg-white hover:text-primary-navy transition-colors">
                 CALL US
               </button>
             </div>
